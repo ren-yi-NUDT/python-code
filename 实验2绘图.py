@@ -1,0 +1,26 @@
+from matplotlib import pyplot as plt
+import numpy as np
+plt.rcParams['font.sans-serif']=['SimHei']
+U1=np.array([2.6,4.4,5.8,6.9,7.4,8.4,9.0,9.5,10.0])
+I1=np.array([25.8,22.2,19.4,17.3,15.6,14.2,13.0,12.0,11.1])
+U2=np.array([2.6, 4.4, 5.7, 6.9, 7.3 ,7.5,8.3, 9.0, 9.5, 9.9])
+I2= np.array([25.5, 22, 19.2, 17.1, 15.5,15.2, 14.0, 13.0, 12.0, 11.0])
+U3=np.array([2.6,4.5,6,7.1,7.5,8.6,9.3,9.7,10.1])
+I3=np.array([26.0,22.2,19.4,17.3,15.9,14.2,12.6,11.8,11.2])
+plt.scatter(I1,U1,s=10)
+plt.scatter(I2, U2,s=10)
+np.polyfit(I1,U1,1)
+x1=np.linspace(0,35,100)
+y1=np.polyval(np.polyfit(I1,U1,1),x1)
+y2 =np.polyval(np.polyfit(I2, U2, 1), x1)
+y3=np.polyval(np.polyfit(I3, U3, 1), x1)
+plt.plot(x1,y1,'r',label='原电路Uoc1={:.1f}V, Isc1={:.1f}mA'.format(y1[0],-np.polyfit(I1,U1,1)[1]/np.polyfit(I1,U1,1)[0]))
+plt.plot(x1,y2,'g',label='戴维南电路Uoc2={:.1f}V, Isc2={:.1f}mA'.format(y2[0],-np.polyfit(I2, U2, 1)[1]/np.polyfit(I2, U2, 1)[0]))
+
+plt.plot(x1,y3,'b',label='诺顿电路Uoc3={:.1f}V, Isc3={:.1f}mA'.format(y3[0],-np.polyfit(I3, U3, 1)[1]/np.polyfit(I3, U3, 1)[0]))
+plt.xlabel('I/mA')
+plt.ylabel('U/V')
+plt.xlim(0,35)
+plt.ylim(0,20)
+plt.legend()
+plt.show()

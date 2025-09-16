@@ -1,0 +1,29 @@
+
+import urllib.request as req
+import numpy as np
+
+# 从网络获取数据：
+feed = "http://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/"
+# 近一周强度大于4.5的地震数据文件：
+data = req.urlopen(feed + "4.5_week.csv").read()
+# Python3读入的网络数据不是字符串，而是bytes，需要转换为字符串
+data = str(data, encoding='ascii', errors='ignore')  # ignore是忽略非法字符（一般网络上总有一些异常）
+
+### 没有网络的话，直接从当前目录的文件中读取数据
+##data = open('4.5_week.csv', 'r').read()
+
+# 地震数据处理及切分：
+data = data.split('\n')[1:-1]
+N = len(data)
+latitude = np.zeros(N)   #纬度
+longitude = np.zeros(N)  #经度
+magnitude = np.zeros(N)  #地震强度
+times = ['']*N           #发生时间
+for i in range(N):
+    row = data[i].split(',')
+    latitude[i], longitude[i], depth, magnitude[i] = row[1:5] # depth深度赋值后丢弃
+    times[i] = row[0][:10]+' ' + row[0][11:19]
+
+# 打印处理后的数据：
+for i in range(N):
+    print(times[i], '(', latitude[i],',', longitude[i],')\t' , magnitude[i])

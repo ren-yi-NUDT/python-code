@@ -1,0 +1,31 @@
+1.loc参数 （整数值或者字符串值）
+  整数值：
+	0: 'best'（自动选择最佳位置）
+	1: 'upper right'
+	2: 'upper left'
+	3: 'lower left'
+	4: 'lower right'
+	5: 'right'
+	6: 'center left'
+	7: 'center right'
+	8: 'lower center'
+	9: 'upper center'
+	10: 'center'
+字符串值：
+	'best': 自动选择最小遮挡的位置
+	'upper right': 在右上方
+	'upper left': 在左上方
+	'lower left': 在左下方
+	'lower right': 在右下方
+	'right': 在右侧居中
+	'center left': 在左侧居中
+	'center right': 在右侧居中
+	'lower center': 在底部居中
+	'upper center': 在顶部居中
+	'center': 在中心
+
+alignment 参数
+	'left' 左对齐
+	'right'右对齐
+	'center'居中
+
